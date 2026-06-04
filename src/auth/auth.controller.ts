@@ -8,6 +8,8 @@ import {
     Req,
 } from '@nestjs/common';
 
+import { ApiTags, ApiOperation, ApiBody, ApiResponse } from '@nestjs/swagger';
+
 import { ARCJET, protectSignup } from '@arcjet/nest';
 import type { ArcjetNest } from '@arcjet/nest';
 import { isMissingUserAgent, isSpoofedBot } from '@arcjet/inspect';
@@ -17,6 +19,7 @@ import { AuthService } from './auth.service';
 import { SignupDto } from './dto/signup.dto';
 import { LoginDto } from './dto/login.dto';
 
+@ApiTags('Authentication')
 @Controller('auth')
 export class AuthController {
     constructor(
@@ -26,7 +29,32 @@ export class AuthController {
         private readonly arcjet: ArcjetNest,
     ) { }
 
-    //signup
+    //signup user with Arcjet protection
+    @ApiOperation({
+        summary: 'Register a new user with name, email, and password',
+        description:
+            'Creates a new account with Arcjet bot protection, email validation, and rate limiting',
+    })
+    @ApiBody({
+        type: SignupDto,
+        required: true,
+    })
+    @ApiResponse({
+        status: 201,
+        description: 'Account created successfully',
+    })
+    @ApiResponse({
+        status: 400,
+        description: 'Invalid email or bad request',
+    })
+    @ApiResponse({
+        status: 403,
+        description: 'Bot detected or forbidden',
+    })
+    @ApiResponse({
+        status: 429,
+        description: 'Too many signup attempts',
+    })
     @Post('signup')
     async signup(@Req() req: Request, @Body() signupDto: SignupDto) {
         const decision = await this.arcjet
@@ -83,7 +111,22 @@ export class AuthController {
         return this.authService.signup(signupDto);
     }
 
-    //login
+    //login user
+    @ApiOperation({
+        summary: 'Login user with email and password',
+        description: 'Authenticates user and returns JWT access token',
+    })
+    @ApiBody({
+        type: LoginDto,
+    })
+    @ApiResponse({
+        status: 200,
+        description: 'Login successful',
+    })
+    @ApiResponse({
+        status: 401,
+        description: 'Invalid credentials',
+    })
     @Post('login')
     async login(@Body() loginDto: LoginDto) {
         return this.authService.login(loginDto);
