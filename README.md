@@ -1,98 +1,168 @@
 <p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
+  <a href="http://nestjs.com/" target="blank">
+    <img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" />
+  </a>
 </p>
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
-
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
+<p align="center">
+A secure, scalable Task Manager API built with NestJS, PostgreSQL, JWT authentication, Argon2 password hashing, Arcjet security protection, and role-based access control.
 </p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
 
-## Description
+---
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+# 📌 Features
 
-## Project setup
+## 🔐 Authentication System
+- User registration and login
+- JWT-based authentication
+- Secure password hashing with Argon2
+- Token-based session handling
 
+## 👤 User Management
+- Get current user profile (`/users/me`)
+- Update own profile
+- Admin can manage all users
+
+## 🧠 Task Management
+- Create tasks
+- Get personal tasks
+- Get all tasks (admin only)
+- Filter tasks
+- Update task status
+- Delete tasks
+
+## 👑 Role-Based Access Control (RBAC)
+- USER role: access own data only
+- ADMIN role: full system control
+- Secure role validation from JWT payload
+
+## 🛡 Security System
+- JWT Authentication Guard (Passport Strategy)
+- Roles Guard (ADMIN protection)
+- Global Validation Pipe (whitelist enabled)
+- Request logging middleware
+- Response transformation interceptor
+- Arcjet protection:
+  - Bot detection
+  - Rate limiting
+  - Abuse filtering
+  - VPN/Tor detection
+  - Sensitive data protection
+
+## ⚙️ System Architecture
+- Modular NestJS architecture
+- PostgreSQL with TypeORM
+- Centralized configuration system
+- Clean separation of controllers, services, guards, middleware, interceptors, and modules
+
+## 📚 API Documentation (Swagger)
+- Swagger UI available at: `/api`
+- Auto-generated OpenAPI documentation
+- Test all endpoints directly from browser
+- JWT authentication support inside Swagger (Authorize button)
+- Request/response schemas generated from DTOs
+
+---
+
+# 🧱 Tech Stack
+
+- **Framework:** NestJS
+- **Database:** PostgreSQL
+- **ORM:** TypeORM
+- **Authentication:** JWT (Passport Strategy)
+- **Hashing:** Argon2 (password hashing)
+- **Security Guard:** Arcjet Security Layer
+- **Validation:** Class Validator / Transformer
+- **API Docs:** Swagger (OpenAPI)
+
+---
+
+# 🔑 Environment Variables
+
+```env
+DATABASE_HOST=localhost
+DATABASE_PORT=5432
+DATABASE_USER=postgres
+DATABASE_PASSWORD=your_password
+DATABASE_NAME=task_manager
+
+JWT_SECRET=your_jwt_secret_key
+JWT_EXPIRES_IN=1d
+
+ARCJET_KEY=your_arcjet_key
+ARCJET_MODE=LIVE
+```
+---
+
+# 🚀 How to Run, Setup, and Configure
+
+Follow these structural steps sequentially to boot up the application lifecycle.
+
+### ⚠️ Pre-requisite Notes
+- Ensure your **PostgreSQL** database service is fully running before starting the NestJS project backend.
+- Verify that your local `.env` file matches your local environment specifications exactly.
+- Admin roles are protected and cannot be assigned through user-facing registration endpoints; they must be initialized manually in the database profile layer.
+
+### 1. Installation
+Pull down the project dependencies from the package registry:
 ```bash
-$ npm install
+npm install
 ```
 
-## Compile and run the project
-
-```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+### 2. Configuration After `.env` Deployment
+Ensure your database parameters in `.env` mirror an active database instance inside PostgreSQL. If needed, create the target database manually inside Postgres:
+```sql
+CREATE DATABASE task_manager;
 ```
 
-## Run tests
+### 3. Execution Commands
+Run the application using the environment lifecycle script suited to your target deployment:
 
 ```bash
-# unit tests
-$ npm run test
+# Development Mode (With active file-watching auto-reload)
+npm run start:dev
 
-# e2e tests
-$ npm run test:e2e
+# Standard Execution Mode
+npm run start
 
-# test coverage
-$ npm run test:cov
+# Production Ready Mode
+npm run start:prod
 ```
 
-## Deployment
+---
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+# 🧠 Admin Setup (Database Layer Access Control)
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+To elevate a target user profile to possess global system permissions, bypass client execution and assign the `ADMIN` state flags directly inside your PostgreSQL instance:
 
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+```sql
+-- Target a specific test user profile
+UPDATE users
+SET role = 'ADMIN'
+WHERE email = 'john@test.com';
+
+-- Elevate any alternative specified user profile
+UPDATE users
+SET role = 'ADMIN'
+WHERE email = 'your@email.com';
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+---
 
-## Resources
+# 🔐 Authorization & Endpoint Interaction
 
-Check out a few resources that may come in handy when working with NestJS:
+All runtime routes protected by the `JwtAuthGuard` or `RolesGuard` expect a valid authorization signature passed securely inside the HTTP request metadata envelope. 
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+Configure your API clients (such as Postman, Insomnia, or frontend fetch routines) to pass credentials via the following header format:
 
-## Support
+```http
+Authorization: Bearer <your_jwt_token>
+```
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+---
 
-## Stay in touch
+# 🔗 Local API Documentation Access
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+When the application is running locally in development mode (`npm run start:dev`), you can explore, interact with, and execute test requests against all API endpoints via the Swagger interactive UI panel.
 
-## License
-
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+- **Local Swagger Gateway URL:** [http://localhost/api](http://localhost/api)

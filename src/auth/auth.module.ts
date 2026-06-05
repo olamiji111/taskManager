@@ -15,9 +15,12 @@ import {
     shield,
     tokenBucket,
 } from '@arcjet/nest';
+import { JwtStrategy } from './strategies/jwt.strategy';
+import { PassportModule } from '@nestjs/passport';
 
 @Module({
     imports: [
+        PassportModule,
         TypeOrmModule.forFeature([User]),
 
         ArcjetModule.forRootAsync({
@@ -77,7 +80,7 @@ import {
     ],
 
     controllers: [AuthController],
-    providers: [AuthService],
+    providers: [AuthService, JwtStrategy],
     exports: [AuthService],
 })
 export class AuthModule { }
